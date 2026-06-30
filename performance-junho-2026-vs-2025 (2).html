@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Performance Jun/2026 vs 2025 — HCX</title>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ve:#005F61;--va:#009CA6;--vc:#64CCC9;--br:#FFF;--cc:#F5F5F5;--ct:#444}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Gabarito','Lucida Sans',sans-serif;color:var(--ct);background:var(--br);overflow-x:hidden}
+[contenteditable]{outline:none;cursor:text;border-radius:4px;transition:background .2s}
+[contenteditable]:hover{background:rgba(100,204,201,.12)}
+[contenteditable]:focus{background:rgba(100,204,201,.22);box-shadow:0 0 0 2px var(--vc)}
+.pb{position:fixed;top:0;left:0;height:3px;background:var(--vc);z-index:200;transition:width .15s}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:rgba(0,95,97,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--vc)}
+.nl img{height:44px}.nd{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;border:none;transition:.3s}
+.dot.active,.dot:hover{background:var(--vc);transform:scale(1.3)}
+.s{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 60px 60px;position:relative;overflow:hidden}
+.sn{position:absolute;bottom:20px;right:40px;font-size:12px;font-weight:700;letter-spacing:2px;opacity:.5}
+.sn.od{color:rgba(255,255,255,.5)}.sn.ol{color:rgba(0,0,0,.3)}
+.sd{background:var(--ve);color:var(--br)}.sl{background:var(--cc);color:var(--ct)}.sa{background:var(--va);color:var(--br)}
+.tag{display:inline-block;padding:4px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1.5px;margin-bottom:12px}
+.tag-d{background:rgba(100,204,201,.2);color:var(--vc)}.tag-l{background:rgba(0,156,166,.15);color:var(--va)}
+.st{font-size:clamp(24px,3.5vw,38px);font-weight:900;margin-bottom:8px}.st.od{color:var(--br)}
+.ss{font-size:15px;opacity:.7;margin-bottom:32px;max-width:800px;line-height:1.5}.ss.od{color:rgba(255,255,255,.7)}
+.g{display:grid;gap:16px;max-width:1200px;width:100%}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.mc{background:var(--br);border-radius:14px;padding:24px;box-shadow:0 2px 16px rgba(0,0,0,.06);border:1px solid #e8e8e8;transition:transform .2s}
+.mc:hover{transform:translateY(-3px)}
+.mcd{background:rgba(255,255,255,.08);border:1px solid rgba(100,204,201,.2);border-radius:14px;padding:24px}
+.ml{font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:8px}.ml-l{color:var(--va)}.ml-d{color:var(--vc)}
+.mv{font-size:28px;font-weight:900}.mv-l{color:var(--ve)}.mv-d{color:var(--br)}
+.md{font-size:12px;color:#888;margin-top:6px}.md-d{color:rgba(255,255,255,.5)}
+.vp{color:#2ecc71;font-size:14px;font-weight:700;margin-top:6px}.vn{color:#e74c3c;font-size:14px;font-weight:700;margin-top:6px}
+.tw{overflow-x:auto;max-width:100%;border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06);font-size:13px}
+thead th{background:var(--ve);color:var(--br);padding:12px 14px;text-align:left;font-weight:700;font-size:11px;letter-spacing:.5px;white-space:nowrap}
+tbody td{padding:10px 14px;border-bottom:1px solid #eee}
+tbody tr:nth-child(even){background:#fafafa}
+tbody tr:hover{background:rgba(0,156,166,.06)}
+.tr-t td{background:var(--ve);color:var(--br);font-weight:900;border:none}
+.tr-t .hl{color:var(--vc);font-size:16px}
+.b{display:inline-block;padding:2px 10px;border-radius:100px;font-size:10px;font-weight:700}
+.b-g{background:rgba(46,204,113,.15);color:#27ae60}.b-r{background:rgba(231,76,60,.12);color:#c0392b}
+.b-b{background:rgba(52,152,219,.12);color:#2980b9}.b-o{background:rgba(230,126,34,.12);color:#d35400}.b-y{background:#eee;color:#777}
+.nb{background:#FFF8E1;border-left:4px solid #f1c40f;padding:14px 20px;border-radius:0 8px 8px 0;font-size:13px;color:#7a6c00;margin-top:20px;max-width:1200px}
+.nb.od{background:rgba(241,196,0,.12);color:rgba(255,255,255,.8)}
+.cb{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:14px 18px;background:rgba(255,255,255,.06);border-radius:10px;border-left:4px solid var(--vc)}
+.cb-n{font-weight:700;min-width:180px;font-size:14px}
+.cb-bw{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.cb-b{height:100%;background:var(--vc);border-radius:4px;transition:width 1.2s ease;width:0}
+.cb-v{font-weight:900;font-size:15px;color:var(--vc);min-width:120px;text-align:right}
+.cb-vr{font-size:12px;min-width:60px;text-align:right;font-weight:700}
+.rc{background:var(--br);border-radius:14px;padding:24px;box-shadow:0 2px 16px rgba(0,0,0,.06);border:1px solid #e8e8e8}
+.rc h3{font-size:16px;font-weight:900;color:var(--ve);margin-bottom:16px}
+.re{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.re:last-child{border-bottom:none}
+.rp{width:28px;height:28px;border-radius:50%;background:var(--ve);color:var(--br);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex-shrink:0}
+.rn{flex:1;font-weight:600}.rv{font-weight:900;color:var(--ve);font-size:14px}
+.eh{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ve);color:var(--br);font-size:12px;font-weight:700;letter-spacing:1.5px;padding:8px 20px;border-radius:100px;z-index:999;opacity:.85;pointer-events:none;animation:fd .5s ease both}
+.lc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:1000px}
+.lci{background:rgba(255,255,255,.08);border:1px solid rgba(100,204,201,.25);border-radius:12px;padding:20px;text-align:center}
+.lci .n{font-size:32px;font-weight:900;color:var(--vc)}.lci .l{font-size:12px;opacity:.7;margin-top:4px}.lci .v{font-size:13px;margin-top:6px;font-weight:700}
+.sh{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.6}
+.sh span{font-size:10px;letter-spacing:2px;color:var(--br)}
+.sh .ar{width:20px;height:20px;border-right:2px solid var(--br);border-bottom:2px solid var(--br);transform:rotate(45deg);animation:bn 1.5s infinite}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fd{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bn{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.a{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.a.v{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+@media(max-width:768px){.s{padding:80px 20px 40px}nav{padding:10px 16px}.g{grid-template-columns:1fr!important}.cb{flex-wrap:wrap}.cb-n{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="pb" id="pb"></div>
+<nav><div class="nl"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgODAiIHdpZHRoPSIyODAiIGhlaWdodD0iODAiPgo8cmVjdCB3aWR0aD0iMjgwIiBoZWlnaHQ9IjgwIiByeD0iNiIgZmlsbD0iIzAwNUY2MSIvPgo8dGV4dCB4PSIyMCIgeT0iNTIiIGZvbnQtZmFtaWx5PSJHYWJhcml0byxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQwIiBmaWxsPSIjRkZGIiBsZXR0ZXItc3BhY2luZz0iMyI+SENYPC90ZXh0Pgo8dGV4dCB4PSIxMzIiIHk9IjM4IiBmb250LWZhbWlseT0iR2FiYXJpdG8sQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY0Q0NDOSI+RURVQ0HDh8ODTzwvdGV4dD4KPHRleHQgeD0iMTMyIiB5PSI1NCIgZm9udC1mYW1pbHk9IkdhYmFyaXRvLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI0MDAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NENDQzkiPkVNIFNBw5pERTwvdGV4dD4KPGxpbmUgeDE9IjEyNSIgeTE9IjIyIiB4Mj0iMTI1IiB5Mj0iNjIiIHN0cm9rZT0iIzY0Q0NDOSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPC9zdmc+" alt="HCX"></div><div class="nd" id="nd"></div></nav>
+
+<!-- S1 CAPA -->
+<section class="s sd" id="s1">
+<div class="tag tag-d a">RELATÓRIO DE PERFORMANCE · JUNHO 2026 vs 2025</div>
+<h1 class="a d1" style="font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.15;margin-bottom:16px;color:var(--br)" contenteditable="true">Performance do <span style="color:var(--vc)">E-commerce</span> HCX</h1>
+<p class="a d2" style="font-size:18px;opacity:.85;max-width:700px;line-height:1.6;margin-bottom:36px;color:var(--br)" contenteditable="true">Comparativo completo jun/2026 vs jun/2025 (dias 1 a 29). Dados reais de pedidos, Google Ads, GA4 e páginas — com rankings, diagnósticos e insights por unidade de negócio.</p>
+<div class="lc a d3">
+<div class="lci"><div class="n" id="n1">0</div><div class="l">RECEITA TOTAL</div><div class="v vp">▲ +27,7%</div></div>
+<div class="lci"><div class="n" id="n2">0</div><div class="l">PEDIDOS PAGOS</div><div class="v vn">▼ -8,1%</div></div>
+<div class="lci"><div class="n" id="n3">0</div><div class="l">TICKET MÉDIO</div><div class="v vp">▲ +39%</div></div>
+<div class="lci"><div class="n" id="n4">0</div><div class="l">PRODUTOS VENDIDOS</div><div class="v vp">▲ +10,7%</div></div>
+<div class="lci"><div class="n" id="n5">0</div><div class="l">INVESTIDO G.ADS</div><div class="v vn">▲ +128%</div></div>
+</div>
+<div class="sh"><span>SCROLL</span><div class="ar"></div></div>
+<div class="sn od">01 / 13</div>
+</section>
+
+<!-- S2 VISÃO GERAL ECOMMERCE -->
+<section class="s sl" id="s2">
+<div class="tag tag-l a">E-COMMERCE · VISÃO GERAL</div>
+<h2 class="st a d1" contenteditable="true">Indicadores Gerais — Junho 2026 vs 2025</h2>
+<p class="ss a d2" contenteditable="true">Fonte: Planilha de Pedidos do E-commerce (dados reais) · Período: 1 a 29 de junho</p>
+<div class="g g3 a d3">
+<div class="mc"><div class="ml ml-l">TOTAL DE PEDIDOS (PAGOS)</div><div class="mv mv-l" contenteditable="true">1.778</div><div class="md">Jun/2025: 1.934</div><div class="vn">▼ -156 (-8,1%)</div></div>
+<div class="mc"><div class="ml ml-l">RECEITA TOTAL (R$)</div><div class="mv mv-l" contenteditable="true">R$ 761.096</div><div class="md">Jun/2025: R$ 595.800</div><div class="vp">▲ +R$ 165.296 (+27,7%)</div></div>
+<div class="mc"><div class="ml ml-l">TICKET MÉDIO (R$)</div><div class="mv mv-l" contenteditable="true">R$ 428,06</div><div class="md">Jun/2025: R$ 308,07</div><div class="vp">▲ +R$ 120 (+39%)</div></div>
+<div class="mc"><div class="ml ml-l">CLIENTES ÚNICOS</div><div class="mv mv-l" contenteditable="true">1.435</div><div class="md">Jun/2025: 1.630</div><div class="vn">▼ -195 (-12%)</div></div>
+<div class="mc"><div class="ml ml-l">PRODUTOS DISTINTOS VENDIDOS</div><div class="mv mv-l" contenteditable="true">124</div><div class="md">Jun/2025: 112</div><div class="vp">▲ +12 (+10,7%)</div></div>
+</div>
+<div class="nb a d4" contenteditable="true"><strong>Insight:</strong> Apesar da queda em volume de pedidos e clientes, a receita cresceu 27,7% graças ao aumento expressivo do ticket médio (+39%), indicando migração para produtos de maior valor agregado.</div>
+<div class="sn ol">02 / 13</div>
+</section>
+
+<!-- S3 CLUSTERS -->
+<section class="s sd" id="s3">
+<div class="tag tag-d a">E-COMMERCE · UNIDADES DE NEGÓCIO</div>
+<h2 class="st od a d1" contenteditable="true">Performance por Cluster</h2>
+<p class="ss od a d2" contenteditable="true">Comparativo de receita por unidade de negócio — Jun/2026 vs Jun/2025</p>
+<div style="max-width:1100px;width:100%" class="a d3">
+<div class="cb"><span class="cb-n" contenteditable="true">Simulação</span><div class="cb-bw"><div class="cb-b" data-w="100"></div></div><span class="cb-v" contenteditable="true">R$ 270.060</span><span class="cb-vr vp">+21,1%</span></div>
+<div class="cb"><span class="cb-n" contenteditable="true">Especialização</span><div class="cb-bw"><div class="cb-b" data-w="53"></div></div><span class="cb-v" contenteditable="true">R$ 142.925</span><span class="cb-vr vp">+21,3%</span></div>
+<div class="cb"><span class="cb-n" contenteditable="true">EAD</span><div class="cb-bw"><div class="cb-b" data-w="53"></div></div><span class="cb-v" contenteditable="true">R$ 142.658</span><span class="cb-vr vp">+16,5%</span></div>
+<div class="cb"><span class="cb-n" contenteditable="true">Prog. Internacionais</span><div class="cb-bw"><div class="cb-b" data-w="41"></div></div><span class="cb-v" contenteditable="true">R$ 110.075</span><span class="cb-vr vp">+547,5%</span></div>
+<div class="cb"><span class="cb-n" contenteditable="true">Cursos de Atualização</span><div class="cb-bw"><div class="cb-b" data-w="2"></div></div><span class="cb-v" contenteditable="true">R$ 6.589</span><span class="cb-vr vn">-24,7%</span></div>
+<div class="cb"><span class="cb-n" contenteditable="true">Experiência HCFMUSP</span><div class="cb-bw"><div class="cb-b" data-w="15"></div></div><span class="cb-v" contenteditable="true">R$ 41.827</span><span class="cb-vr vp" style="color:var(--vc)">NOVO</span></div>
+<div class="cb"><span class="cb-n" contenteditable="true">Sol. Corporativas</span><div class="cb-bw"><div class="cb-b" data-w="15"></div></div><span class="cb-v" contenteditable="true">R$ 41.839</span><span class="cb-vr vn">-57%</span></div>
+<div class="cb"><span class="cb-n" contenteditable="true">Cursos Técnicos</span><div class="cb-bw"><div class="cb-b" data-w="2"></div></div><span class="cb-v" contenteditable="true">R$ 5.121</span><span class="cb-vr vn">-46,1%</span></div>
+</div>
+<div class="nb od a d4" contenteditable="true"><strong>Destaques:</strong> Prog. Internacionais (+547%) e Experiência HCFMUSP (cluster novo, R$ 41,8k) são os grandes ganhos. Sol. Corporativas (-57%), Cursos Técnicos (-46%) e Cursos de Atualização (-24,7% sem Experiência) em queda.</div>
+<div class="sn od">03 / 13</div>
+</section>
+
+<!-- S4 TOP 15 PRODUTOS -->
+<section class="s sl" id="s4">
+<div class="tag tag-l a">E-COMMERCE · TOP PRODUTOS</div>
+<h2 class="st a d1" contenteditable="true">Top 15 Produtos por Receita — Junho 2026</h2>
+<div class="tw a d3">
+<table><thead><tr><th>#</th><th>Produto</th><th>Cluster</th><th>Ped.</th><th>Receita (R$)</th><th>TM</th></tr></thead><tbody>
+<tr><td>1</td><td contenteditable="true">Prog. Int. Observação Médica</td><td><span class="b b-b">Prog. Int.</span></td><td>12</td><td>110.075</td><td>9.172</td></tr>
+<tr><td>2</td><td contenteditable="true">ATLS</td><td><span class="b b-g">Simulação</span></td><td>25</td><td>94.627</td><td>3.785</td></tr>
+<tr><td>3</td><td contenteditable="true">ACLS</td><td><span class="b b-g">Simulação</span></td><td>31</td><td>53.353</td><td>1.721</td></tr>
+<tr><td>4</td><td contenteditable="true">Medicina de Emergência EAD</td><td><span class="b b-o">EAD</span></td><td>40</td><td>47.666</td><td>1.191</td></tr>
+<tr><td>5</td><td contenteditable="true">Experiência HCFMUSP</td><td><span class="b" style="background:rgba(100,204,201,.15);color:#005F61">Experiência</span></td><td>5</td><td>41.827</td><td>8.365</td></tr>
+<tr><td>6</td><td contenteditable="true">MBA em Gestão em Saúde</td><td><span class="b b-b">Especialização</span></td><td>3</td><td>39.916</td><td>13.305</td></tr>
+<tr><td>7</td><td contenteditable="true">Esp. em Neonatologia</td><td><span class="b b-b">Especialização</span></td><td>3</td><td>39.275</td><td>13.091</td></tr>
+<tr><td>8</td><td contenteditable="true">Intervenções em Dor: Med. Regenerativa</td><td><span class="b b-g">Simulação</span></td><td>5</td><td>35.640</td><td>7.128</td></tr>
+<tr><td>9</td><td contenteditable="true">CIG 2026</td><td><span class="b b-y">Sol. Corp.</span></td><td>12</td><td>35.376</td><td>2.948</td></tr>
+<tr><td>10</td><td contenteditable="true">PHTLS</td><td><span class="b b-g">Simulação</span></td><td>14</td><td>29.690</td><td>2.120</td></tr>
+<tr><td>11</td><td contenteditable="true">Esp. Saúde LGBTQIAP+</td><td><span class="b b-b">Especialização</span></td><td>3</td><td>27.965</td><td>9.321</td></tr>
+<tr><td>12</td><td contenteditable="true">Medicina Canabinoide</td><td><span class="b b-o">EAD</span></td><td>19</td><td>25.773</td><td>1.356</td></tr>
+<tr><td>13</td><td contenteditable="true">AMLS</td><td><span class="b b-g">Simulação</span></td><td>5</td><td>14.307</td><td>2.861</td></tr>
+<tr><td>14</td><td contenteditable="true">Esp. Saúde Mental e Psiquiatria</td><td><span class="b b-b">Especialização</span></td><td>3</td><td>14.106</td><td>4.702</td></tr>
+<tr><td>15</td><td contenteditable="true">POCUS em Emergência e UTI</td><td><span class="b b-g">Simulação</span></td><td>3</td><td>13.500</td><td>4.500</td></tr>
+</tbody></table></div>
+<div class="sn ol">04 / 13</div>
+</section>
+
+<!-- S5 GOOGLE ADS GERAL -->
+<section class="s sd" id="s5">
+<div class="tag tag-d a">GOOGLE ADS · VISÃO GERAL</div>
+<h2 class="st od a d1" contenteditable="true">Google Ads — Junho 2026 vs 2025</h2>
+<p class="ss od a d2" contenteditable="true">Fonte: Windsor.ai / Google Ads · Período: 1 a 29 de junho</p>
+<div class="g g4 a d3">
+<div class="mcd"><div class="ml ml-d">INVESTIDO (R$)</div><div class="mv mv-d" contenteditable="true">R$ 134.506</div><div class="md md-d">Jun/25: R$ 58.899</div><div class="vn">▲ +128,4%</div></div>
+<div class="mcd"><div class="ml ml-d">CPC MÉDIO (R$)</div><div class="mv mv-d" contenteditable="true">R$ 0,15</div><div class="md md-d">Jun/25: R$ 1,18</div><div class="vp">▼ -87,3%</div></div>
+<div class="mcd"><div class="ml ml-d">CPM (R$)</div><div class="mv mv-d" contenteditable="true">R$ 10,67</div><div class="md md-d">Jun/25: R$ 46,43</div><div class="vp">▼ -77%</div></div>
+<div class="mcd"><div class="ml ml-d">IMPRESSÕES</div><div class="mv mv-d" contenteditable="true">12,6M</div><div class="md md-d">Jun/25: 1,26M</div><div class="vp">▲ +894%</div></div>
+<div class="mcd"><div class="ml ml-d">CLIQUES</div><div class="mv mv-d" contenteditable="true">871.826</div><div class="md md-d">Jun/25: 49.857</div><div class="vp">▲ +1.648%</div></div>
+<div class="mcd"><div class="ml ml-d">CONVERSÕES (SEM MICRO)</div><div class="mv mv-d" contenteditable="true">1.128</div><div class="md md-d">Jun/25: 1.766</div><div class="vn">▼ -36,1%</div></div>
+<div class="mcd"><div class="ml ml-d">CPA SEM MICRO (R$)</div><div class="mv mv-d" contenteditable="true">R$ 85,59</div><div class="md md-d">Jun/25: R$ 33,36</div><div class="vn">▲ +156,6%</div></div>
+</div>
+<div class="nb od a d4" contenteditable="true"><strong>Atenção:</strong> Investimento mais que dobrou (+128%), mas conversões reais caíram 36%. CPA subiu 156%. Impressões e cliques explodiram por PMax, sem conversão proporcional.</div>
+<div class="sn od">05 / 13</div>
+</section>
+
+<!-- S6 GOOGLE ADS POR CLUSTER -->
+<section class="s sl" id="s6">
+<div class="tag tag-l a">GOOGLE ADS · POR CLUSTER</div>
+<h2 class="st a d1" contenteditable="true">Google Ads por Unidade de Negócio — Jun/2026</h2>
+<p class="ss a d2" contenteditable="true">Sem micro-conversões — dados limpos de performance real</p>
+<div class="tw a d3">
+<table><thead><tr><th>Cluster</th><th>Investido</th><th>Cliques</th><th>Impressões</th><th>CPC</th><th>CPM</th><th>Conv.</th><th>CPA</th></tr></thead><tbody>
+<tr><td><strong>Especialização</strong></td><td>29.686</td><td>18.522</td><td>476.436</td><td>1,60</td><td>62,31</td><td>356</td><td style="color:var(--ve);font-weight:700">83,29</td></tr>
+<tr><td><strong>EAD</strong></td><td>22.302</td><td>12.340</td><td>395.332</td><td>1,81</td><td>56,41</td><td>178</td><td>125,13</td></tr>
+<tr><td><strong>MBA</strong></td><td>13.225</td><td>1.692</td><td>16.803</td><td>7,82</td><td>787,07</td><td>69</td><td style="color:#e74c3c;font-weight:700">192,39</td></tr>
+<tr><td><strong>Cursos de Atualização</strong></td><td>6.475</td><td>6.110</td><td>68.331</td><td>1,06</td><td>94,76</td><td>105</td><td>61,21</td></tr>
+<tr><td><strong>Experiência HCFMUSP</strong></td><td>4.227</td><td>2.972</td><td>153.061</td><td>1,42</td><td>27,62</td><td>71</td><td style="color:#27ae60;font-weight:700">59,37</td></tr>
+<tr><td><strong>Simulação</strong></td><td>10.313</td><td>5.500</td><td>96.198</td><td>1,88</td><td>107,21</td><td>104</td><td>98,81</td></tr>
+<tr><td><strong>Cursos Técnicos</strong></td><td>4.769</td><td>2.971</td><td>39.446</td><td>1,61</td><td>120,91</td><td>66</td><td style="color:#27ae60;font-weight:700">71,74</td></tr>
+<tr><td><strong>Sol. Corporativas</strong></td><td>3.057</td><td>2.634</td><td>86.997</td><td>1,16</td><td>35,15</td><td>23</td><td>130,78</td></tr>
+<tr><td><strong>Prog. Internacionais</strong></td><td>2.134</td><td>1.749</td><td>36.289</td><td>1,22</td><td>58,83</td><td>12</td><td>179,55</td></tr>
+<tr class="tr-t"><td><strong>TOTAL</strong></td><td class="hl">134.506</td><td>54.490</td><td>1.368.893</td><td>—</td><td>—</td><td class="hl">1.128</td><td>—</td></tr>
+</tbody></table></div>
+<div class="sn ol">06 / 13</div>
+</section>
+
+<!-- S7 GA4 TRANSAÇÕES -->
+<section class="s sd" id="s7">
+<div class="tag tag-d a">GA4 · TRANSAÇÕES</div>
+<h2 class="st od a d1" contenteditable="true">Transações GA4 — Junho 2026 vs 2025</h2>
+<p class="ss od a d2" contenteditable="true">Fonte: Google Analytics 4 — E-commerce · Período: 1 a 29 de junho</p>
+<div class="g g3 a d3">
+<div class="mcd"><div class="ml ml-d">TOTAL TRANSAÇÕES GA4</div><div class="mv mv-d" contenteditable="true">1.759</div><div class="md md-d">Jun/25: 2.639</div><div class="vn">▼ -33,3%</div></div>
+<div class="mcd"><div class="ml ml-d">RECEITA GA4 (R$)</div><div class="mv mv-d" contenteditable="true">R$ 791.820</div><div class="md md-d">Jun/25: R$ 732.207</div><div class="vp">▲ +8,1%</div></div>
+<div class="mcd"><div class="ml ml-d">TICKET MÉDIO GA4 (R$)</div><div class="mv mv-d" contenteditable="true">R$ 450,15</div><div class="md md-d">Jun/25: R$ 277,46</div><div class="vp">▲ +62,2%</div></div>
+</div>
+<div class="sn od">07 / 13</div>
+</section>
+
+<!-- S8 TOP CAMPANHAS GA4 -->
+<section class="s sl" id="s8">
+<div class="tag tag-l a">GA4 · TOP CAMPANHAS</div>
+<h2 class="st a d1" contenteditable="true">Top Campanhas GA4 com Compras Efetivas — Jun/2026</h2>
+<div class="tw a d3">
+<table><thead><tr><th>#</th><th>Campanha / Canal</th><th>Vistos</th><th>Comprados</th><th>Receita GA4</th><th>Conv %</th></tr></thead><tbody>
+<tr><td>1</td><td contenteditable="true">Tráfego Direto</td><td>17.024</td><td>816</td><td style="font-weight:900;color:var(--ve)">301.125</td><td>4,79%</td></tr>
+<tr><td>2</td><td contenteditable="true">Tráfego Orgânico</td><td>8.876</td><td>198</td><td>65.526</td><td>2,23%</td></tr>
+<tr><td>3</td><td contenteditable="true">Não detectado</td><td>12.079</td><td>58</td><td>63.870</td><td>0,48%</td></tr>
+<tr><td>4</td><td contenteditable="true">Referência</td><td>12.568</td><td>138</td><td>63.608</td><td>1,10%</td></tr>
+<tr><td>5</td><td contenteditable="true">Simu - ATLS Search</td><td>1.306</td><td>21</td><td>49.355</td><td>1,61%</td></tr>
+<tr><td>6</td><td contenteditable="true">Simu - Simulações Médicas</td><td>1.979</td><td>27</td><td>47.100</td><td>1,36%</td></tr>
+<tr><td>7</td><td contenteditable="true">EAD - Med. Emergência Search</td><td>3.335</td><td>54</td><td>39.317</td><td>1,62%</td></tr>
+<tr><td>8</td><td contenteditable="true">MBA Gestão em Saúde (HUB)</td><td>685</td><td>2</td><td>22.707</td><td>0,29%</td></tr>
+<tr><td>9</td><td contenteditable="true">MBA Saúde Digital (HUB)</td><td>258</td><td>1</td><td>21.512</td><td>0,39%</td></tr>
+<tr><td>10</td><td contenteditable="true">AT - AON Institucional</td><td>2.987</td><td>80</td><td>17.716</td><td>2,68%</td></tr>
+</tbody></table></div>
+<div class="nb a d4" contenteditable="true"><strong>Insight:</strong> Tráfego Direto lidera com R$ 301k (38% da receita GA4). Forte brand awareness e efeito halo das campanhas pagas.</div>
+<div class="sn ol">08 / 13</div>
+</section>
+
+<!-- S9 TOP 20 PRODUTOS GA4 -->
+<section class="s sd" id="s9">
+<div class="tag tag-d a">GA4 · TOP PRODUTOS</div>
+<h2 class="st od a d1" contenteditable="true">Top 20 Produtos GA4 por Receita — Jun/2026</h2>
+<div class="tw a d3">
+<table style="font-size:12px"><thead><tr><th>#</th><th>Produto</th><th>Vistos</th><th>Comprados</th><th>Receita GA4</th></tr></thead><tbody>
+<tr><td>1</td><td contenteditable="true">MBA em Gestão em Saúde</td><td>14.178</td><td>9</td><td style="font-weight:900;color:var(--vc)">108.038</td></tr>
+<tr><td>2</td><td contenteditable="true">ATLS</td><td>2.980</td><td>23</td><td style="color:var(--vc)">86.983</td></tr>
+<tr><td>3</td><td contenteditable="true">Prog. Int. Observação Médica</td><td>298</td><td>6</td><td>51.000</td></tr>
+<tr><td>4</td><td contenteditable="true">ACLS</td><td>10.718</td><td>27</td><td>46.503</td></tr>
+<tr><td>5</td><td contenteditable="true">Medicina de Emergência EAD</td><td>28.681</td><td>36</td><td>43.149</td></tr>
+<tr><td>6</td><td contenteditable="true">Prog. Int. Obs. Médica - Pgto</td><td>61</td><td>4</td><td>42.500</td></tr>
+<tr><td>7</td><td contenteditable="true">Esp. em Neonatologia</td><td>5.914</td><td>2</td><td>39.132</td></tr>
+<tr><td>8</td><td contenteditable="true">Intervenções em Dor: Med. Regen.</td><td>224</td><td>5</td><td>35.640</td></tr>
+<tr><td>9</td><td contenteditable="true">CIG 2026</td><td>2.667</td><td>11</td><td>30.906</td></tr>
+<tr><td>10</td><td contenteditable="true">Esp. Saúde LGBT</td><td>1.848</td><td>3</td><td>27.965</td></tr>
+<tr><td>11</td><td contenteditable="true">PHTLS</td><td>111.689</td><td>13</td><td>26.706</td></tr>
+<tr><td>12</td><td contenteditable="true">Experiência HCFMUSP</td><td>51</td><td>3</td><td>24.927</td></tr>
+<tr><td>13</td><td contenteditable="true">Medicina Canabinoide</td><td>4.118</td><td>18</td><td>24.443</td></tr>
+<tr><td>14</td><td contenteditable="true">Esp. Saúde Integrativa</td><td>9.460</td><td>2</td><td>19.066</td></tr>
+<tr><td>15</td><td contenteditable="true">UTI Online</td><td>57.215</td><td>8</td><td>14.127</td></tr>
+<tr><td>16</td><td contenteditable="true">Esp. Saúde Mental e Psiquiatria</td><td>443</td><td>3</td><td>14.106</td></tr>
+<tr><td>17</td><td contenteditable="true">POCUS em Emergência e UTI</td><td>349</td><td>3</td><td>13.500</td></tr>
+<tr><td>18</td><td contenteditable="true">Esp. Diagnóstico por Imagem</td><td>1.443</td><td>2</td><td>12.988</td></tr>
+<tr><td>19</td><td contenteditable="true">Pós em Med. Emergência</td><td>13.811</td><td>7</td><td>12.375</td></tr>
+<tr><td>20</td><td contenteditable="true">Trein. Prático em Emergências</td><td>2.680</td><td>1</td><td>9.600</td></tr>
+</tbody></table></div>
+<div class="sn od">09 / 13</div>
+</section>
+
+<!-- S10 RANKINGS -->
+<section class="s sl" id="s10">
+<div class="tag tag-l a">RANKINGS · CAMPANHAS</div>
+<h2 class="st a d1" contenteditable="true">Rankings de Campanhas — Junho 2026</h2>
+<p class="ss a d2" contenteditable="true">Cruzamento: Google Ads + GA4 + Pedidos Reais</p>
+<div class="g g2 a d3">
+<div class="rc"><h3>🏆 Top 5 ROAS</h3>
+<div class="re"><span class="rp">1</span><span class="rn" contenteditable="true">Simu - ATLS Search</span><span class="rv">17,16x</span></div>
+<div class="re"><span class="rp">2</span><span class="rn" contenteditable="true">Simu - Simulações Médicas</span><span class="rv">15,29x</span></div>
+<div class="re"><span class="rp">3</span><span class="rn" contenteditable="true">Simu - Trein. Prático Emerg.</span><span class="rv">10,89x</span></div>
+<div class="re"><span class="rp">4</span><span class="rn" contenteditable="true">SIMU - Simul. Multiprofissional</span><span class="rv">7,74x</span></div>
+<div class="re"><span class="rp">5</span><span class="rn" contenteditable="true">TEC - TÉC Enfermagem</span><span class="rv">6,93x</span></div></div>
+
+<div class="rc"><h3>💰 Top 5 Menor CPA</h3>
+<div class="re"><span class="rp">1</span><span class="rn" contenteditable="true">TEC Instrumentação Display</span><span class="rv">R$ 3,12</span></div>
+<div class="re"><span class="rp">2</span><span class="rn" contenteditable="true">ESP - Multiprofissionais EAD PMax</span><span class="rv">R$ 14,11</span></div>
+<div class="re"><span class="rp">3</span><span class="rn" contenteditable="true">EAD - Dados em Saúde</span><span class="rv">R$ 19,72</span></div>
+<div class="re"><span class="rp">4</span><span class="rn" contenteditable="true">EAD - Saúde LGBT PMax</span><span class="rv">R$ 27,68</span></div>
+<div class="re"><span class="rp">5</span><span class="rn" contenteditable="true">ESP - Saúde Integrativa Search</span><span class="rv">R$ 36,56</span></div></div>
+
+<div class="rc"><h3>📈 Top 5 Receita GA4</h3>
+<div class="re"><span class="rp">1</span><span class="rn" contenteditable="true">Simu - ATLS Search</span><span class="rv">R$ 49.355</span></div>
+<div class="re"><span class="rp">2</span><span class="rn" contenteditable="true">Simu - Simulações Médicas</span><span class="rv">R$ 47.100</span></div>
+<div class="re"><span class="rp">3</span><span class="rn" contenteditable="true">EAD - Med. Emergência Search</span><span class="rv">R$ 39.317</span></div>
+<div class="re"><span class="rp">4</span><span class="rn" contenteditable="true">AT - AON Institucional</span><span class="rv">R$ 17.716</span></div>
+<div class="re"><span class="rp">5</span><span class="rn" contenteditable="true">ESP - Multiprofissionais EAD PMax</span><span class="rv">R$ 13.679</span></div></div>
+
+<div class="rc" style="border-left:4px solid #e74c3c"><h3>⚠️ 5 Piores (alto gasto, baixo retorno)</h3>
+<div class="re"><span class="rp" style="background:#e74c3c">1</span><span class="rn" contenteditable="true">INT - Obs. médica exterior Search</span><span class="rv" style="color:#e74c3c">Sem conv.</span></div>
+<div class="re"><span class="rp" style="background:#e74c3c">2</span><span class="rn" contenteditable="true">Experiência - Youtube Institucional</span><span class="rv" style="color:#e74c3c">Sem conv.</span></div>
+<div class="re"><span class="rp" style="background:#e74c3c">3</span><span class="rn" contenteditable="true">INT - Obs. médica Search (Brasil)</span><span class="rv" style="color:#e74c3c">Sem conv.</span></div>
+<div class="re"><span class="rp" style="background:#e74c3c">4</span><span class="rn" contenteditable="true">EAD - Genética Neurologia</span><span class="rv" style="color:#e74c3c">Sem conv.</span></div>
+<div class="re"><span class="rp" style="background:#e74c3c">5</span><span class="rn" contenteditable="true">MBA Gestão Hospitalar (HUB)</span><span class="rv" style="color:#e74c3c">CPA R$ 987</span></div></div>
+</div>
+<div class="sn ol">10 / 13</div>
+</section>
+
+<!-- S11 MAIOR TRÁFEGO -->
+<section class="s sa" id="s11">
+<div class="tag tag-d a">RANKINGS · TRÁFEGO</div>
+<h2 class="st od a d1" contenteditable="true">Top 5 Campanhas com Maior Tráfego (Impressões)</h2>
+<div class="g g5 a d3" style="max-width:1100px">
+<div class="mc" style="text-align:center"><div class="ml ml-l">ESP - Multiprofissionais EAD PMax</div><div class="mv mv-l" style="font-size:22px" contenteditable="true">273.761</div><div class="md">8.068 cliques · CTR 2,95%</div></div>
+<div class="mc" style="text-align:center"><div class="ml ml-l">ESP - Nutrição Materno PMax</div><div class="mv mv-l" style="font-size:22px" contenteditable="true">143.280</div><div class="md">5.055 cliques · CTR 3,53%</div></div>
+<div class="mc" style="text-align:center"><div class="ml ml-l">EAD - Med. Emergência DemandGen</div><div class="mv mv-l" style="font-size:22px" contenteditable="true">95.947</div><div class="md">2.008 cliques · CTR 2,09%</div></div>
+<div class="mc" style="text-align:center"><div class="ml ml-l">Atu - Experiência PMax</div><div class="mv mv-l" style="font-size:22px" contenteditable="true">91.853</div><div class="md">2.644 cliques · CTR 2,88%</div></div>
+<div class="mc" style="text-align:center"><div class="ml ml-l">EAD - Oftalmologia PMax</div><div class="mv mv-l" style="font-size:22px" contenteditable="true">78.507</div><div class="md">1.331 cliques · CTR 1,70%</div></div>
+</div>
+<div class="sn od">11 / 13</div>
+</section>
+
+<!-- S12 PÁGINAS -->
+<section class="s sl" id="s12">
+<div class="tag tag-l a">GA4 · PÁGINAS</div>
+<h2 class="st a d1" contenteditable="true">Páginas Mais Acessadas e Resumo por Cluster</h2>
+<p class="ss a d2" contenteditable="true">Fonte: Google Analytics 4 — Junho 2026</p>
+<div class="g g2 a d3">
+<div class="rc"><h3>📄 Top 10 Páginas por Visualizações</h3>
+<div class="re"><span class="rp">1</span><span class="rn" contenteditable="true">PHTLS</span><span class="rv">272.922</span></div>
+<div class="re"><span class="rp">2</span><span class="rn" contenteditable="true">Psicologia e Saúde da Mulher</span><span class="rv">166.905</span></div>
+<div class="re"><span class="rp">3</span><span class="rn" contenteditable="true">Pós-Graduação (hub)</span><span class="rv">159.322</span></div>
+<div class="re"><span class="rp">4</span><span class="rn" contenteditable="true">International (EN)</span><span class="rv">142.345</span></div>
+<div class="re"><span class="rp">5</span><span class="rn" contenteditable="true">UTI Online 2ª ed.</span><span class="rv">139.579</span></div>
+<div class="re"><span class="rp">6</span><span class="rn" contenteditable="true">International (EN, s/ /)</span><span class="rv">100.152</span></div>
+<div class="re"><span class="rp">7</span><span class="rn" contenteditable="true">Neurologia na Emergência</span><span class="rv">84.333</span></div>
+<div class="re"><span class="rp">8</span><span class="rn" contenteditable="true">Biologia Molecular Diagnóstico</span><span class="rv">74.708</span></div>
+<div class="re"><span class="rp">9</span><span class="rn" contenteditable="true">Combo Med. Emergência USP</span><span class="rv">69.084</span></div>
+<div class="re"><span class="rp">10</span><span class="rn" contenteditable="true">Hub /online/</span><span class="rv">51.369</span></div></div>
+
+<div class="rc"><h3>📊 Visualizações por Cluster</h3>
+<div class="re"><span class="rp">1</span><span class="rn" contenteditable="true">EAD</span><span class="rv">1.217.531</span></div>
+<div class="re"><span class="rp">2</span><span class="rn" contenteditable="true">Especialização</span><span class="rv">414.773</span></div>
+<div class="re"><span class="rp">3</span><span class="rn" contenteditable="true">Simulação</span><span class="rv">346.160</span></div>
+<div class="re"><span class="rp">4</span><span class="rn" contenteditable="true">Prog. Internacionais</span><span class="rv">247.304</span></div>
+<div class="re"><span class="rp">5</span><span class="rn" contenteditable="true">MBA</span><span class="rv">52.571</span></div>
+<div class="re"><span class="rp">6</span><span class="rn" contenteditable="true">Cursos Técnicos</span><span class="rv">25.042</span></div>
+<div class="re"><span class="rp">7</span><span class="rn" contenteditable="true">Geral / Institucional</span><span class="rv">16.006</span></div>
+<div class="re"><span class="rp">8</span><span class="rn" contenteditable="true">Sol. Corporativas</span><span class="rv">8.232</span></div>
+<div class="re"><span class="rp">9</span><span class="rn" contenteditable="true">Cursos de Atualização</span><span class="rv">7.978</span></div></div>
+</div>
+<div class="sn ol">12 / 13</div>
+</section>
+
+<!-- S13 COMPARATIVO FONTES -->
+<section class="s sd" id="s13">
+<div class="tag tag-d a">COMPARATIVO · FONTES DE DADOS</div>
+<h2 class="st od a d1" contenteditable="true">Comparativo: Pedidos Reais vs GA4 vs Google Ads</h2>
+<p class="ss od a d2" contenteditable="true">Discrepância entre fontes de dados — Jun/2026 (1 a 29)</p>
+<div class="g g4 a d3" style="max-width:1000px">
+<div class="mcd" style="border:2px solid var(--vc)"><div class="ml ml-d">⭐ PEDIDOS E-COMMERCE (REAL)</div><div class="mv mv-d" contenteditable="true">1.778</div><div class="md md-d">Receita: R$ 761.096</div><div style="font-size:11px;color:var(--vc);margin-top:6px">Fonte primária — dados reais</div></div>
+<div class="mcd"><div class="ml ml-d">GA4</div><div class="mv mv-d" contenteditable="true">1.759</div><div class="md md-d">Receita: R$ 791.820</div><div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:6px">Via tags — pode ter discrepância</div></div>
+<div class="mcd"><div class="ml ml-d">GOOGLE ADS (SEM MICRO)</div><div class="mv mv-d" contenteditable="true">1.128</div><div class="md md-d">Receita: N/D</div><div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:6px">Conversões atribuídas ao GAds</div></div>
+<div class="mcd" style="border:2px solid #e74c3c"><div class="ml ml-d">⚠️ GOOGLE ADS (COM MICRO)</div><div class="mv mv-d" style="color:#e74c3c" contenteditable="true">51.431</div><div class="md md-d">Receita: N/D</div><div style="font-size:11px;color:#e74c3c;margin-top:6px">Inflacionado por PMax</div></div>
+</div>
+<div class="nb od a d4" contenteditable="true"><strong>⚠️ Nota:</strong> Campanhas PMax geram micro-conversões (visualizações, scrolls) que inflam o número de conversões. Use Pedidos E-commerce como fonte primária e GA4 como secundária.</div>
+<div class="sn od">13 / 13</div>
+</section>
+
+<div class="eh" id="eh">✏️ CLIQUE EM QUALQUER TEXTO PARA EDITAR</div>
+
+<script>
+const ss=document.querySelectorAll('.s'),nd=document.getElementById('nd'),pb=document.getElementById('pb');
+ss.forEach((_,i)=>{const d=document.createElement('button');d.className='dot';d.onclick=()=>ss[i].scrollIntoView({behavior:'smooth'});nd.appendChild(d)});
+const ds=document.querySelectorAll('.dot');
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(scrollY/h*100)+'%';let a=0;ss.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight/2)a=i});ds.forEach((d,i)=>d.classList.toggle('active',i===a))});
+let an=0;const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');x.target.querySelectorAll('.cb-b').forEach(b=>b.style.width=b.dataset.w+'%');if(!an&&x.target.closest&&x.target.closest('.s')&&x.target.closest('.s').id==='s1'){an=1;aN('n1',761096,1800,'R$ ','',1);aN('n2',1778,1200);aN('n3',428,1000,'R$ ');aN('n4',124,800);aN('n5',134506,1500,'R$ ','',1)}}}),{threshold:.15});
+document.querySelectorAll('.a').forEach(e=>ob.observe(e));
+function aN(id,t,d,p='',s='',k=0){const e=document.getElementById(id);if(!e)return;let st=0;const fn=ts=>{if(!st)st=ts;const r=Math.min((ts-st)/d,1);let v=Math.floor(r*t);e.textContent=p+(k?(v/1000).toFixed(0)+'k':v.toLocaleString('pt-BR'))+s;if(r<1)requestAnimationFrame(fn)};requestAnimationFrame(fn)}
+setTimeout(()=>{const h=document.getElementById('eh');if(h){h.style.opacity='0';setTimeout(()=>h.remove(),500)}},4000);
+</script>
+</body></html>
